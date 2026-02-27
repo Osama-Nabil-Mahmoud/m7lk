@@ -1,4 +1,4 @@
-export const PRIMARY_SIGNUP_URL = "https://m7lk.com/";
+export const PRIMARY_SIGNUP_URL = "https://m7lk.com/auth?role=seller";
 export const LEADS_API_URL = "https://m7lk.com/api/leads";
 export const CONTACT_EMAIL = "contact@mahalk.com";
 export const WHATSAPP_NUMBER = "201026543210"; // Placeholder, update with real number
