@@ -50,15 +50,15 @@ export function InterestForm() {
       `الرسالة: ${values.message || "لا توجد"}`
     );
 
-    const mailtoUrl = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+    // إنشاء رابط Gmail لفتح صفحة إنشاء رسالة جديدة مباشرة
+    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${CONTACT_EMAIL}&su=${subject}&body=${body}`;
     
-    // استخدام window.location.href هو الطريقة الصحيحة لفتح روابط mailto 
-    // لضمان فتح تطبيق البريد دون ترك صفحة بيضاء فارغة
-    window.location.href = mailtoUrl;
+    // فتح الرابط في نافذة جديدة
+    window.open(gmailUrl, '_blank', 'noopener,noreferrer');
 
     toast({
-      title: "جاري تحويلك لتطبيق البريد",
-      description: "تم تجهيز كافة البيانات، يرجى الضغط على زر 'إرسال' داخل تطبيق البريد الخاص بك.",
+      title: "جاري فتح Gmail",
+      description: "تم تجهيز البيانات، سيتم فتح صفحة Gmail في علامة تبويب جديدة لتتمكن من إرسال الطلب.",
     });
   }
 
@@ -169,7 +169,7 @@ export function InterestForm() {
             <div className="flex flex-col gap-4 pt-4">
               <Button type="submit" size="lg" className="w-full orange-gradient text-lg h-14">
                 <Send className="ml-2 h-5 w-5" />
-                إرسال الطلب عبر البريد الإلكتروني
+                إرسال الطلب عبر Gmail
               </Button>
             </div>
             
