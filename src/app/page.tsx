@@ -82,22 +82,29 @@ export default function LandingPage() {
                   </div>
                 </div>
               </div>
-              <div className="grid grid-cols-2 gap-4">
-                <div className="aspect-square glass-card rounded-3xl flex flex-col items-center justify-center p-6 space-y-4 hover-scale border-primary/20">
-                  <Zap className="text-primary w-12 h-12" />
-                  <span className="font-bold text-center">سرعة في التنفيذ</span>
-                </div>
-                <div className="aspect-square glass-card rounded-3xl flex flex-col items-center justify-center p-6 space-y-4 mt-8 hover-scale border-primary/20">
-                  <Globe className="text-primary w-12 h-12" />
-                  <span className="font-bold text-center">انتشار واسع</span>
-                </div>
-                <div className="aspect-square glass-card rounded-3xl flex flex-col items-center justify-center p-6 space-y-4 -mt-8 hover-scale border-primary/20">
-                  <ShieldCheck className="text-primary w-12 h-12" />
-                  <span className="font-bold text-center">أمان تام</span>
-                </div>
-                <div className="aspect-square glass-card rounded-3xl flex flex-col items-center justify-center p-6 space-y-4 hover-scale border-primary/20">
-                  <BarChart3 className="text-primary w-12 h-12" />
-                  <span className="font-bold text-center">نمو المبيعات</span>
+              
+              {/* 3D Cards Grid */}
+              <div className="relative [perspective:1500px] h-[500px] flex items-center justify-center">
+                <div className="grid grid-cols-2 gap-6 [transform-style:preserve-3d] [transform:rotateX(20deg)_rotateY(-20deg)]">
+                  <div className="aspect-square w-40 md:w-48 glass-card rounded-[2.5rem] flex flex-col items-center justify-center p-6 space-y-4 border-primary/30 shadow-[20px_20px_50px_rgba(0,0,0,0.5)] transition-all duration-500 hover:[transform:translateZ(40px)] animate-[float_6s_ease-in-out_infinite]">
+                    <Zap className="text-primary w-12 h-12 drop-shadow-[0_0_10px_rgba(255,122,0,0.5)]" />
+                    <span className="font-bold text-center text-lg">سرعة في التنفيذ</span>
+                  </div>
+                  
+                  <div className="aspect-square w-40 md:w-48 glass-card rounded-[2.5rem] flex flex-col items-center justify-center p-6 space-y-4 border-primary/30 shadow-[20px_20px_50px_rgba(0,0,0,0.5)] mt-12 transition-all duration-500 hover:[transform:translateZ(40px)] animate-[float_6s_ease-in-out_infinite_1s]">
+                    <Globe className="text-primary w-12 h-12 drop-shadow-[0_0_10px_rgba(255,122,0,0.5)]" />
+                    <span className="font-bold text-center text-lg">انتشار واسع</span>
+                  </div>
+                  
+                  <div className="aspect-square w-40 md:w-48 glass-card rounded-[2.5rem] flex flex-col items-center justify-center p-6 space-y-4 border-primary/30 shadow-[20px_20px_50px_rgba(0,0,0,0.5)] -mt-12 transition-all duration-500 hover:[transform:translateZ(40px)] animate-[float_6s_ease-in-out_infinite_2s]">
+                    <ShieldCheck className="text-primary w-12 h-12 drop-shadow-[0_0_10px_rgba(255,122,0,0.5)]" />
+                    <span className="font-bold text-center text-lg">أمان تام</span>
+                  </div>
+                  
+                  <div className="aspect-square w-40 md:w-48 glass-card rounded-[2.5rem] flex flex-col items-center justify-center p-6 space-y-4 border-primary/30 shadow-[20px_20px_50px_rgba(0,0,0,0.5)] transition-all duration-500 hover:[transform:translateZ(40px)] animate-[float_6s_ease-in-out_infinite_3s]">
+                    <BarChart3 className="text-primary w-12 h-12 drop-shadow-[0_0_10px_rgba(255,122,0,0.5)]" />
+                    <span className="font-bold text-center text-lg">نمو المبيعات</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -229,6 +236,7 @@ export default function LandingPage() {
           <div className="glass-card p-12 rounded-[3rem] border-primary/20 relative overflow-hidden">
              <div className="absolute inset-0 orange-gradient opacity-5 -z-10" />
              <h2 className="text-4xl md:text-6xl font-black mb-6">لا تترك متجرك في الماضي</h2>
+             <br />
              <p className="text-2xl text-muted-foreground max-w-2xl mx-auto mb-12">انضم إلى نخبة التجار الذين قرروا قيادة المستقبل</p>
              <Button asChild size="lg" className="orange-gradient text-2xl px-16 py-8 h-auto hover:scale-105 transition-transform">
                 <a href={PRIMARY_SIGNUP_URL} target="_blank" rel="noopener noreferrer">ابدأ البيع الآن</a>

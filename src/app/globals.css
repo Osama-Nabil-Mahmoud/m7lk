@@ -75,3 +75,8 @@
 .hover-scale {
   @apply transition-transform duration-300 hover:scale-105;
 }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
