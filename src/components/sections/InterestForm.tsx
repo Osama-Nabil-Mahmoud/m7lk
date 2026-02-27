@@ -1,3 +1,4 @@
+
 "use client";
 
 import React from "react";
@@ -9,8 +10,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { CATEGORIES, LEADS_API_URL, WHATSAPP_NUMBER, CONTACT_EMAIL } from "@/lib/constants";
-import { Loader2, Send, MessageCircle, Mail } from "lucide-react";
+import { CATEGORIES, CONTACT_EMAIL } from "@/lib/constants";
+import { Send, Mail } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 const formSchema = z.object({
@@ -25,7 +26,6 @@ const formSchema = z.object({
 type FormValues = z.infer<typeof formSchema>;
 
 export function InterestForm() {
-  const [isSubmitting, setIsSubmitting] = React.useState(false);
   const { toast } = useToast();
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -39,42 +39,25 @@ export function InterestForm() {
     },
   });
 
-  async function onSubmit(values: FormValues) {
-    setIsSubmitting(true);
-    try {
-      const response = await fetch(LEADS_API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...values,
-          source: "firebase-landing",
-          createdAtISO: new Date().toISOString(),
-        }),
-      });
+  function onSubmit(values: FormValues) {
+    const subject = encodeURIComponent(`طلب انضمام جديد - ${values.shopName}`);
+    const body = encodeURIComponent(
+      `بيانات طلب الانضمام:\n\n` +
+      `الاسم: ${values.name}\n` +
+      `اسم المحل: ${values.shopName}\n` +
+      `رقم الهاتف: ${values.phone}\n` +
+      `النشاط: ${values.category}\n` +
+      `العنوان: ${values.address}\n` +
+      `الرسالة: ${values.message || "لا توجد"}`
+    );
 
-      if (!response.ok) throw new Error();
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
 
-      toast({
-        title: "تم استلام طلبك بنجاح!",
-        description: "سنتواصل معك في أقرب وقت لمساعدتك في إطلاق متجرك.",
-      });
-      form.reset();
-    } catch (error) {
-      toast({
-        variant: "destructive",
-        title: "عذراً، حدث خطأ في الإرسال",
-        description: "يمكنك محاولة الإرسال عبر واتساب مباشرة.",
-      });
-    } finally {
-      setIsSubmitting(false);
-    }
+    toast({
+      title: "جاري فتح بريدك الإلكتروني",
+      description: "يرجى إرسال الرسالة الظاهرة أمامك لإتمام الطلب.",
+    });
   }
-
-  const handleWhatsApp = () => {
-    const values = form.getValues();
-    const text = `طلب انضمام لمحلك:\nالاسم: ${values.name}\nالمتجر: ${values.shopName}\nالهاتف: ${values.phone}\nالنشاط: ${values.category}\nالعنوان: ${values.address}\nالرسالة: ${values.message}`;
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank");
-  };
 
   return (
     <div id="contact" className="container mx-auto px-4 py-24">
@@ -120,7 +103,7 @@ export function InterestForm() {
                 name="phone"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>رقم الموبايل (واتساب)</FormLabel>
+                    <FormLabel>رقم الموبايل</FormLabel>
                     <FormControl>
                       <Input placeholder="01xxxxxxxxx" {...field} className="bg-white/5" />
                     </FormControl>
@@ -180,20 +163,16 @@ export function InterestForm() {
               )}
             />
 
-            <div className="flex flex-col sm:flex-row gap-4 pt-4">
-              <Button type="submit" size="lg" disabled={isSubmitting} className="flex-1 orange-gradient text-lg h-14">
-                {isSubmitting ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <Send className="ml-2 h-5 w-5" />}
-                إرسال الطلب
-              </Button>
-              <Button type="button" variant="outline" size="lg" onClick={handleWhatsApp} className="flex-1 border-primary text-primary hover:bg-primary/10 text-lg h-14">
-                <MessageCircle className="ml-2 h-5 w-5" />
-                تواصل عبر واتساب
+            <div className="flex flex-col gap-4 pt-4">
+              <Button type="submit" size="lg" className="w-full orange-gradient text-lg h-14">
+                <Send className="ml-2 h-5 w-5" />
+                إرسال الطلب عبر البريد الإلكتروني
               </Button>
             </div>
             
             <div className="text-center">
               <p className="text-sm text-muted-foreground flex items-center justify-center gap-2">
-                <Mail size={16} /> أو راسلنا عبر: <a href={`mailto:${CONTACT_EMAIL}`} className="text-primary hover:underline">{CONTACT_EMAIL}</a>
+                <Mail size={16} /> أو راسلنا مباشرة عبر: <a href={`mailto:${CONTACT_EMAIL}`} className="text-primary hover:underline">{CONTACT_EMAIL}</a>
               </p>
             </div>
           </form>
