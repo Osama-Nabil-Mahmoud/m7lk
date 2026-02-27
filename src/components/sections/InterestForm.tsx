@@ -52,12 +52,13 @@ export function InterestForm() {
 
     const mailtoUrl = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
     
-    // فتح الرابط في نافذة/تاب جديدة
-    window.open(mailtoUrl, '_blank');
+    // استخدام window.location.href هو الطريقة الصحيحة لفتح روابط mailto 
+    // لضمان فتح تطبيق البريد دون ترك صفحة بيضاء فارغة
+    window.location.href = mailtoUrl;
 
     toast({
-      title: "جاري فتح بريدك الإلكتروني",
-      description: "يرجى إرسال الرسالة الظاهرة أمامك لإتمام الطلب في النافذة الجديدة.",
+      title: "جاري تحويلك لتطبيق البريد",
+      description: "تم تجهيز كافة البيانات، يرجى الضغط على زر 'إرسال' داخل تطبيق البريد الخاص بك.",
     });
   }
 
