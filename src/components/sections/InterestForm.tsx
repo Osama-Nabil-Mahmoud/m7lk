@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from "react";
@@ -51,11 +50,14 @@ export function InterestForm() {
       `الرسالة: ${values.message || "لا توجد"}`
     );
 
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+    const mailtoUrl = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+    
+    // فتح الرابط في نافذة/تاب جديدة
+    window.open(mailtoUrl, '_blank');
 
     toast({
       title: "جاري فتح بريدك الإلكتروني",
-      description: "يرجى إرسال الرسالة الظاهرة أمامك لإتمام الطلب.",
+      description: "يرجى إرسال الرسالة الظاهرة أمامك لإتمام الطلب في النافذة الجديدة.",
     });
   }
 
