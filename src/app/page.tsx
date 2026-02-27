@@ -228,8 +228,8 @@ export default function LandingPage() {
         <section className="py-24 text-center space-y-8 container mx-auto px-4">
           <div className="glass-card p-12 rounded-[3rem] border-primary/20 relative overflow-hidden">
              <div className="absolute inset-0 orange-gradient opacity-5 -z-10" />
-             <h2 className="text-4xl md:text-6xl font-black">لا تترك متجرك في الماضي</h2>
-             <p className="text-2xl text-muted-foreground max-w-2xl mx-auto mb-10">انضم إلى نخبة التجار الذين قرروا قيادة المستقبل</p>
+             <h2 className="text-4xl md:text-6xl font-black mb-6">لا تترك متجرك في الماضي</h2>
+             <p className="text-2xl text-muted-foreground max-w-2xl mx-auto mb-12">انضم إلى نخبة التجار الذين قرروا قيادة المستقبل</p>
              <Button asChild size="lg" className="orange-gradient text-2xl px-16 py-8 h-auto hover:scale-105 transition-transform">
                 <a href={PRIMARY_SIGNUP_URL} target="_blank" rel="noopener noreferrer">ابدأ البيع الآن</a>
              </Button>
