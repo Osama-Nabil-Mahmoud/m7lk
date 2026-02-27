@@ -46,7 +46,7 @@ export default function LandingPage() {
 
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
                 <Button asChild size="lg" className="orange-gradient text-xl px-12 py-8 h-auto shadow-2xl shadow-primary/30 hover:scale-105 transition-transform">
-                  <a href={PRIMARY_SIGNUP_URL}>سجّل محلك الآن</a>
+                  <a href={PRIMARY_SIGNUP_URL} target="_blank" rel="noopener noreferrer">سجّل محلك الآن</a>
                 </Button>
                 <Button asChild variant="outline" size="lg" className="border-white/20 text-xl px-12 py-8 h-auto hover:bg-white/5">
                   <a href="#contact">اطلب استشارة مجانية</a>
@@ -188,7 +188,7 @@ export default function LandingPage() {
             <div className="flex flex-col md:flex-row items-center justify-between mb-16 gap-4">
               <h2 className="text-4xl font-bold">الأنشطة التي ندعمها</h2>
               <Button asChild variant="link" className="text-primary text-lg">
-                <a href={PRIMARY_SIGNUP_URL}>سجل نشاطك الآن <ArrowLeft className="mr-2" /></a>
+                <a href={PRIMARY_SIGNUP_URL} target="_blank" rel="noopener noreferrer">سجل نشاطك الآن <ArrowLeft className="mr-2" /></a>
               </Button>
             </div>
             <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
@@ -215,7 +215,7 @@ export default function LandingPage() {
               </ul>
               <div className="pt-8">
                 <Button asChild size="lg" className="bg-white text-primary hover:bg-white/90 text-2xl font-black px-12 py-8 h-auto">
-                  <a href={PRIMARY_SIGNUP_URL}>احجز مكانك الآن</a>
+                  <a href={PRIMARY_SIGNUP_URL} target="_blank" rel="noopener noreferrer">احجز مكانك الآن</a>
                 </Button>
               </div>
             </div>
@@ -254,7 +254,7 @@ export default function LandingPage() {
              <h2 className="text-4xl md:text-6xl font-black">لا تترك متجرك في الماضي</h2>
              <p className="text-2xl text-muted-foreground max-w-2xl mx-auto mb-10">انضم لأكثر من 500 تاجر في جرجا بدأوا رحلة النجاح الرقمي</p>
              <Button asChild size="lg" className="orange-gradient text-2xl px-16 py-8 h-auto hover:scale-105 transition-transform">
-                <a href={PRIMARY_SIGNUP_URL}>ابدأ البيع الآن</a>
+                <a href={PRIMARY_SIGNUP_URL} target="_blank" rel="noopener noreferrer">ابدأ البيع الآن</a>
              </Button>
           </div>
         </section>

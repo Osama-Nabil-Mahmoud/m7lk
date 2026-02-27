@@ -26,7 +26,7 @@ export function Footer() {
               <li><Link href="/about" className="hover:text-primary transition-colors">عن محلك</Link></li>
               <li><Link href="/#benefits" className="hover:text-primary transition-colors">المميزات</Link></li>
               <li><Link href="/#how-it-works" className="hover:text-primary transition-colors">كيف يعمل</Link></li>
-              <li><a href={PRIMARY_SIGNUP_URL} className="hover:text-primary transition-colors">سجل كتاجر</a></li>
+              <li><a href={PRIMARY_SIGNUP_URL} target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">سجل كتاجر</a></li>
             </ul>
           </div>
 
@@ -51,13 +51,13 @@ export function Footer() {
                 <span>جرجا، سوهاج، مصر</span>
               </li>
               <li className="flex gap-4 pt-4">
-                <a href={SOCIAL_LINKS.facebook} className="p-2 glass-card rounded-full hover:text-primary hover:border-primary transition-all">
+                <a href={SOCIAL_LINKS.facebook} target="_blank" rel="noopener noreferrer" className="p-2 glass-card rounded-full hover:text-primary hover:border-primary transition-all">
                   <Facebook size={20} />
                 </a>
-                <a href={SOCIAL_LINKS.instagram} className="p-2 glass-card rounded-full hover:text-primary hover:border-primary transition-all">
+                <a href={SOCIAL_LINKS.instagram} target="_blank" rel="noopener noreferrer" className="p-2 glass-card rounded-full hover:text-primary hover:border-primary transition-all">
                   <Instagram size={20} />
                 </a>
-                <a href={SOCIAL_LINKS.tiktok} className="p-2 glass-card rounded-full hover:text-primary hover:border-primary transition-all">
+                <a href={SOCIAL_LINKS.tiktok} target="_blank" rel="noopener noreferrer" className="p-2 glass-card rounded-full hover:text-primary hover:border-primary transition-all">
                   <Music2 size={20} />
                 </a>
               </li>

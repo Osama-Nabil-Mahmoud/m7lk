@@ -28,7 +28,7 @@ export default function AboutPage() {
           </ul>
           <div className="pt-12 text-center">
             <Button asChild size="lg" className="orange-gradient text-2xl px-12 py-8 h-auto">
-              <a href={PRIMARY_SIGNUP_URL}>سجل معنا الآن</a>
+              <a href={PRIMARY_SIGNUP_URL} target="_blank" rel="noopener noreferrer">سجل معنا الآن</a>
             </Button>
           </div>
         </div>

@@ -30,7 +30,7 @@ export function Navbar() {
 
         <div className="flex items-center gap-4">
           <Button asChild className="hidden sm:flex orange-gradient hover:opacity-90 transition-opacity">
-            <a href={PRIMARY_SIGNUP_URL}>سجّل كبائع</a>
+            <a href={PRIMARY_SIGNUP_URL} target="_blank" rel="noopener noreferrer">سجّل كبائع</a>
           </Button>
           <button 
             className="md:hidden p-2 text-foreground" 
@@ -50,7 +50,7 @@ export function Navbar() {
           <Link href="/#faq" className="block text-lg font-medium" onClick={() => setIsOpen(false)}>الأسئلة الشائعة</Link>
           <Link href="/#contact" className="block text-lg font-medium" onClick={() => setIsOpen(false)}>تواصل معنا</Link>
           <Button asChild className="w-full orange-gradient">
-            <a href={PRIMARY_SIGNUP_URL}>سجّل كبائع الآن</a>
+            <a href={PRIMARY_SIGNUP_URL} target="_blank" rel="noopener noreferrer">سجّل كبائع الآن</a>
           </Button>
         </div>
       )}
