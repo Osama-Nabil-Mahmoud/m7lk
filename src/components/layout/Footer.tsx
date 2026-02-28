@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { PRIMARY_SIGNUP_URL, CONTACT_EMAIL, SOCIAL_LINKS } from "@/lib/constants";
-import { Store, Facebook, Instagram, Music2, Mail, MapPin } from "lucide-react";
+import { Store, Facebook, Instagram, Mail, MapPin } from "lucide-react";
 
 export function Footer() {
   return (
@@ -57,8 +57,10 @@ export function Footer() {
                 <a href={SOCIAL_LINKS.instagram} target="_blank" rel="noopener noreferrer" className="p-2 glass-card rounded-full hover:text-primary hover:border-primary transition-all">
                   <Instagram size={20} />
                 </a>
-                <a href={SOCIAL_LINKS.tiktok} target="_blank" rel="noopener noreferrer" className="p-2 glass-card rounded-full hover:text-primary hover:border-primary transition-all">
-                  <Music2 size={20} />
+                <a href={SOCIAL_LINKS.tiktok} target="_blank" rel="noopener noreferrer" className="p-2 glass-card rounded-full hover:text-primary hover:border-primary transition-all" aria-label="TikTok">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                    <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.17-2.89-.6-4.13-1.47-.13-.08-.26-.17-.38-.26V14.5c0 1.93-.6 3.81-1.72 5.39-1.22 1.71-3.12 3.01-5.21 3.51-1.1.27-2.24.31-3.37.15-2.02-.27-3.92-1.32-5.22-2.91C.73 18.57.04 16.51 0 14.44c.02-2.01.62-4.04 1.76-5.7 1.25-1.83 3.28-3.18 5.48-3.64 1.1-.23 2.25-.21 3.35.06V9.3c-.91-.25-1.9-.3-2.81-.07-1.34.33-2.52 1.18-3.19 2.37-.62 1.1-.82 2.41-.53 3.65.25 1.09.87 2.06 1.74 2.76.92.74 2.1 1.11 3.27 1.06 1.23-.05 2.42-.55 3.25-1.46.74-.83 1.11-1.92 1.11-3.02V.02z"/>
+                  </svg>
                 </a>
               </li>
             </ul>
