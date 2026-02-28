@@ -21,6 +21,7 @@ export function Navbar() {
           </Link>
 
           <nav className="hidden md:flex items-center gap-6">
+            <Link href="/about" className="text-sm font-medium hover:text-primary transition-colors">عن محلك</Link>
             <Link href="/#benefits" className="text-sm font-medium hover:text-primary transition-colors">المميزات</Link>
             <Link href="/#how-it-works" className="text-sm font-medium hover:text-primary transition-colors">كيف يعمل</Link>
             <Link href="/#faq" className="text-sm font-medium hover:text-primary transition-colors">الأسئلة الشائعة</Link>
@@ -45,6 +46,7 @@ export function Navbar() {
       {/* Mobile Menu */}
       {isOpen && (
         <div className="md:hidden absolute top-16 left-0 w-full bg-background border-b border-white/10 p-4 space-y-4 animate-in slide-in-from-top duration-300">
+          <Link href="/about" className="block text-lg font-medium" onClick={() => setIsOpen(false)}>عن محلك</Link>
           <Link href="/#benefits" className="block text-lg font-medium" onClick={() => setIsOpen(false)}>المميزات</Link>
           <Link href="/#how-it-works" className="block text-lg font-medium" onClick={() => setIsOpen(false)}>كيف يعمل</Link>
           <Link href="/#faq" className="block text-lg font-medium" onClick={() => setIsOpen(false)}>الأسئلة الشائعة</Link>
